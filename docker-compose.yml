@@ -1,0 +1,19 @@
+version: "3.8"
+services:
+  app1:
+    build: .
+    container_name: flask_app1
+    ports:
+      - "5050:5050"
+    command: python -m gunicorn -w 2 -b 0.0.0.0:5050 sample_app:app
+    security_opt:
+      - seccomp:unconfined
+
+  app2:
+    build: .
+    container_name: flask_app2_login
+    ports:
+      - "5051:5051"
+    command: python -m gunicorn -w 2 -b 0.0.0.0:5051 app_login:app
+    security_opt:
+      - seccomp:unconfined

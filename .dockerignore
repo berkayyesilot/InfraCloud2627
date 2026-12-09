@@ -1,6 +1,7 @@
 venv/
-test_env/
-.git
-*.log
-*.pid
+venv2/
 __pycache__/
+*.pyc
+.git/
+app1.log
+app2.log
