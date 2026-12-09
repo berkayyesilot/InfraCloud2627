@@ -1,9 +1,26 @@
+<!DOCTYPE html>
 <html>
 <head>
     <title>Sample app</title>
     <link rel="stylesheet" href="/static/style.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 </head>
 <body>
-    <h1>V.0505 - Calling via Gateway {{request.remote_addr}}</h1>
+    <h1>Calling via Gateway {{ ip }}</h1>
+    <p><strong>Datum en tijd:</strong> {{ tijd }}</p>
+    <p><strong>Weerbericht Brussel:</strong> <span id="weer">Laden...</span></p>
+    <div id="kaart" style="height: 300px; width: 80%; margin: 20px auto; border: 2px solid #333;"></div>
+    <script>
+        var map = L.map('kaart').setView([50.8503, 4.3517], 12);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
+        L.marker([50.8503, 4.3517]).addTo(map).bindPopup('Brussel').openPopup();
+
+        fetch('https://api.open-meteo.com/v1/forecast?latitude=50.85&longitude=4.35&current_weather=true')
+            .then(r => r.json())
+            .then(d => {
+                document.getElementById('weer').innerText = d.current_weather.temperature + ' °C (Windsnelheid: ' + d.current_weather.windspeed + ' km/u)';
+            });
+    </script>
 </body>
 </html>

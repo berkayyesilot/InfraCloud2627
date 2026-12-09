@@ -1,13 +1,12 @@
-# Add to this file for the sample app lab
-from flask import Flask
-from flask import request
-from flask import render_template
+from flask import Flask, request, render_template
+from datetime import datetime
 
-sample = Flask(__name__)
+app = sample = Flask(__name__)
 
 @sample.route("/")
 def main():
-    return render_template("index.html")
+    nu = datetime.now().strftime("%d-%m-%Y %H:%M:%S")
+    return render_template("index.html", ip=request.remote_addr, tijd=nu)
 
 if __name__ == "__main__":
     sample.run(host="0.0.0.0", port=5050)
